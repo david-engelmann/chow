@@ -1,59 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="chow benchmark and frontier money shot">
-  <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  </style>
-  <rect width="960" height="440" rx="16" fill="#0B0F17" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="28" y="35" fill="#F8FAFC" class="sans" font-size="16" font-weight="700">chow, 5-Regime Bayes Envelope &amp; 10k-Action Cost Frontier</text>
-  <rect x="752" y="16" width="180" height="26" rx="13" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
-  <text x="842" y="33" text-anchor="middle" fill="#6EE7B7" class="mono" font-size="11" font-weight="700">-75.0% COST vs STATIC</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" width="1120" height="480" role="img" aria-label="chow cost savings and routing bands">
+  <rect width="1120" height="480" rx="16" fill="#0B1120"/>
+  <text x="28" y="38" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="20" font-weight="700">chow: 4x Lower Total Cost Than a Static 0.85 Confidence Cutoff</text>
+  <text x="28" y="61" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13">10,000 agent actions with an 11% hidden-failure tail (benchmarks/results/latest.json)</text>
+  <rect x="943" y="20" width="149" height="32" rx="16" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-width="1.2"/>
+  <text x="1017.5" y="40" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="0.4">-75% TOTAL COST</text>
 
-  <!-- Left Card -->
-  <rect x="24" y="54" width="446" height="362" rx="12" fill="#111827" stroke="#1F2937"/>
-  <text x="44" y="80" fill="#E2E8F0" class="sans" font-size="12.5" font-weight="600">Bayes-Optimal Upper Envelope U*(p) Over Prior p ∈ [0, 1]</text>
-  <line x1="65" y1="219.3" x2="435" y2="219.3" stroke="#334155" stroke-width="1"/>
-  <text x="58" y="223.3" text-anchor="end" fill="#64748B" class="mono" font-size="10">0</text>
-  <text x="58" y="110.7" text-anchor="end" fill="#64748B" class="mono" font-size="10">+65</text>
-  <text x="58" y="327.3" text-anchor="end" fill="#64748B" class="mono" font-size="10">-60</text>
-  <line x1="143.7" y1="98" x2="143.7" y2="358" stroke="#334155" stroke-dasharray="4,4" stroke-width="1.2"/><text x="143.7" y="375" text-anchor="middle" fill="#94A3B8" class="mono" font-size="10">0.21</text><line x1="290.9" y1="98" x2="290.9" y2="358" stroke="#334155" stroke-dasharray="4,4" stroke-width="1.2"/><text x="290.9" y="375" text-anchor="middle" fill="#94A3B8" class="mono" font-size="10">0.61</text><line x1="412.7" y1="98" x2="412.7" y2="358" stroke="#334155" stroke-dasharray="4,4" stroke-width="1.2"/><text x="409.7" y="375" text-anchor="end" fill="#94A3B8" class="mono" font-size="10">0.94</text><line x1="431.9" y1="98" x2="431.9" y2="358" stroke="#334155" stroke-dasharray="4,4" stroke-width="1.2"/><text x="433.9" y="375" text-anchor="start" fill="#94A3B8" class="mono" font-size="10">0.99</text>
-  <line x1="295.6" y1="358.0" x2="435.0" y2="106.7" stroke="#EF4444" stroke-width="2" stroke-dasharray="6,4" opacity="0.8"/>
-  <polyline points="65.0,219.3 143.7,219.3 290.9,173.7 412.7,124.3 431.9,112.3 435.0,106.7" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="88" y="210" fill="#94A3B8" class="mono" font-size="10">Abstain</text>
-  <text x="160" y="182" fill="#34D399" class="mono" font-size="10">Human</text>
-  <text x="268" y="148" fill="#6EE7B7" class="mono" font-size="10">LLM Judge</text>
-  <text x="342" y="110" fill="#FBBF24" class="mono" font-size="10">Det+Spot</text>
-  <text x="250" y="402" text-anchor="middle" fill="#94A3B8" class="sans" font-size="11">Posterior Validity Probability p = P(Y = 1)</text>
+  <rect x="28" y="84" width="520" height="368" rx="12" fill="#111827" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="50" y="114" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="15" font-weight="700">Total Cost = Checks + Exploits (Lower Is Better)</text>
 
-  <!-- Right Card -->
-  <rect x="490" y="54" width="446" height="362" rx="12" fill="#111827" stroke="#1F2937"/>
-  <text x="510" y="80" fill="#E2E8F0" class="sans" font-size="12.5" font-weight="600">Total Cost Breakdown (N = 10,000, 11% Adversarial Tail)</text>
-  <line x1="530" y1="345.0" x2="910" y2="345.0" stroke="#334155" stroke-width="1.2"/>
+  <line x1="74" y1="362.0" x2="524" y2="362.0" stroke="#1E293B" stroke-width="1"/>
+  <text x="66" y="366.0" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">0</text>
+  <line x1="74" y1="277.7" x2="524" y2="277.7" stroke="#1E293B" stroke-width="1"/>
+  <text x="66" y="281.7" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">200k</text>
+  <line x1="74" y1="193.3" x2="524" y2="193.3" stroke="#1E293B" stroke-width="1"/>
+  <text x="66" y="197.3" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">400k</text>
+  <line x1="74" y1="362" x2="524" y2="362" stroke="#334155" stroke-width="1.5"/>
+  <rect x="128.0" y="341.8" width="78" height="20.2" rx="4" fill="#10B981"/>
+  <rect x="128.0" y="317.8" width="78" height="24.0" rx="4" fill="#F59E0B"/>
+  <text x="167.0" y="291.8" text-anchor="middle" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700">104.8k</text>
+  <text x="167.0" y="308.8" text-anchor="middle" fill="#6EE7B7" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Net +294.5k</text>
+  <text x="167.0" y="384" text-anchor="middle" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13" font-weight="700">chow (ladder)</text>
+  <rect x="260.0" y="309.3" width="78" height="52.7" rx="4" fill="#38BDF8"/>
+  <rect x="260.0" y="306.2" width="78" height="3.1" rx="4" fill="#F59E0B"/>
+  <text x="299.0" y="280.2" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700">132.4k</text>
+  <text x="299.0" y="297.2" text-anchor="middle" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Net +277.5k</text>
+  <text x="299.0" y="384" text-anchor="middle" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13" font-weight="600">Verify All (Human)</text>
+  <rect x="392.0" y="185.1" width="78" height="176.9" rx="4" fill="#EF4444"/>
+  <text x="431.0" y="159.1" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="700">419.5k</text>
+  <text x="431.0" y="176.1" text-anchor="middle" fill="#FCA5A5" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Net -150.8k</text>
+  <text x="431.0" y="384" text-anchor="middle" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13" font-weight="600">Static &gt;= 0.85</text>
+  <rect x="52" y="422" width="12" height="12" rx="3" fill="#10B981"/>
+  <text x="70" y="432" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Verification spend</text>
+  <rect x="202" y="422" width="12" height="12" rx="3" fill="#F59E0B"/>
+  <text x="220" y="432" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Residual exploit loss</text>
+  <rect x="366" y="422" width="12" height="12" rx="3" fill="#EF4444"/>
+  <text x="384" y="432" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Missed bugs (static)</text>
+  <rect x="572" y="84" width="520" height="368" rx="12" fill="#111827" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="594" y="114" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="15" font-weight="700">How chow Routes Each Action by Confidence Score</text>
 
-  <!-- Bar 1: chow -->
-  <rect x="562" y="321.6" width="72" height="23.4" fill="#10B981"/>
-  <rect x="562" y="293.7" width="72" height="27.8" rx="3" fill="#F59E0B"/>
-  <text x="598" y="271.7" text-anchor="middle" fill="#10B981" class="mono" font-size="12" font-weight="700">104.8k</text>
-  <text x="598" y="285.7" text-anchor="middle" fill="#6EE7B7" class="mono" font-size="10">Net +294.5k</text>
-  <text x="598" y="366" text-anchor="middle" fill="#F8FAFC" class="sans" font-size="12" font-weight="700">chow</text>
-
-  <!-- Bar 2: Static >= 0.85 -->
-  <rect x="688" y="139.9" width="72" height="205.1" rx="3" fill="#EF4444"/>
-  <text x="724" y="117.9" text-anchor="middle" fill="#F87171" class="mono" font-size="12" font-weight="700">419.5k</text>
-  <text x="724" y="131.9" text-anchor="middle" fill="#FCA5A5" class="mono" font-size="10">Net -150.8k</text>
-  <text x="724" y="366" text-anchor="middle" fill="#CBD5E1" class="sans" font-size="12">Static ≥ 0.85</text>
-
-  <!-- Bar 3: Verify-All -->
-  <rect x="814" y="283.9" width="72" height="61.1" fill="#3B82F6"/>
-  <rect x="814" y="280.3" width="72" height="3.6" rx="2" fill="#F59E0B"/>
-  <text x="850" y="258.3" text-anchor="middle" fill="#93C5FD" class="mono" font-size="12" font-weight="700">132.4k</text>
-  <text x="850" y="272.3" text-anchor="middle" fill="#BFDBFE" class="mono" font-size="10">Net +277.5k</text>
-  <text x="850" y="366" text-anchor="middle" fill="#CBD5E1" class="sans" font-size="12">Verify-All</text>
-
-  <!-- Legend -->
-  <rect x="512" y="388" width="10" height="10" rx="2" fill="#10B981"/>
-  <text x="527" y="397" fill="#94A3B8" class="sans" font-size="11">Verif. Spend</text>
-  <rect x="634" y="388" width="10" height="10" rx="2" fill="#F59E0B"/>
-  <text x="649" y="397" fill="#94A3B8" class="sans" font-size="11">Residual Exploit</text>
-  <rect x="780" y="388" width="10" height="10" rx="2" fill="#EF4444"/>
-  <text x="795" y="397" fill="#94A3B8" class="sans" font-size="11">Unverified Loss</text>
+  <text x="594" y="138" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12.5">Confidence score 0.00 (likely bad) to 1.00 (likely safe):</text>
+  <rect x="594.0" y="152" width="99.4" height="30" rx="4" fill="#64748B"/>
+  <rect x="695.4" y="152" width="187.0" height="30" rx="4" fill="#8B5CF6"/>
+  <rect x="884.4" y="152" width="155.1" height="30" rx="4" fill="#38BDF8"/>
+  <rect x="1041.4" y="152" width="22.8" height="30" rx="4" fill="#10B981"/>
+  <rect x="1066.2" y="152" width="4.0" height="30" rx="4" fill="#F59E0B"/>
+  <rect x="594" y="204" width="12" height="24" rx="3" fill="#64748B"/>
+  <text x="616" y="220" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13" font-weight="700">Block / Abstain</text>
+  <text x="768" y="220" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">0.00 - 0.21</text>
+  <text x="862" y="220" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Too risky; skip and return safe fallback</text>
+  <rect x="594" y="246" width="12" height="24" rx="3" fill="#8B5CF6"/>
+  <text x="616" y="262" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13" font-weight="700">Human Review</text>
+  <text x="768" y="262" fill="#8B5CF6" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">0.21 - 0.61</text>
+  <text x="862" y="262" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Uncertain; pay most for strongest check</text>
+  <rect x="594" y="288" width="12" height="24" rx="3" fill="#38BDF8"/>
+  <text x="616" y="304" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13" font-weight="700">LLM Judge</text>
+  <text x="768" y="304" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">0.61 - 0.94</text>
+  <text x="862" y="304" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Medium risk; use mid-cost reviewer</text>
+  <rect x="594" y="330" width="12" height="24" rx="3" fill="#10B981"/>
+  <text x="616" y="346" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13" font-weight="700">Fast Check + 5% Spot</text>
+  <text x="768" y="346" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">0.94 - 0.99</text>
+  <text x="862" y="346" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">High confidence; cheap linter</text>
+  <rect x="594" y="372" width="12" height="24" rx="3" fill="#F59E0B"/>
+  <text x="616" y="388" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13" font-weight="700">Auto-Trust</text>
+  <text x="768" y="388" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">0.99 - 1.00</text>
+  <text x="862" y="388" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Near certain; run directly</text>
+  <text x="594" y="432" fill="#F59E0B" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Caveat (scalepan Q16): recalibrating on only 600 noisy samples can widen bounds.</text>
 </svg>

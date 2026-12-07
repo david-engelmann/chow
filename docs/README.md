@@ -21,6 +21,7 @@ This folder documents the `chow` crate and its Python bindings. Every page names
 | [demo/capture.py](./demo/capture.py) | Renders a real command's output to an SVG, used for [../assets/demo.svg](../assets/demo.svg) |
 | [../CHANGELOG.md](../CHANGELOG.md) | Changes by release |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | Local checks to run before a pull request |
+| [math.md](./math.md) | Formal equations, decision rules, and theoretical guarantees |
 
 Running `cargo doc --no-deps -p chow --open` builds the API reference locally from the `///` comments in the source.
 
