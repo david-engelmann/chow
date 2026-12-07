@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Switched README hero banner to text-based `assets/banner.svg` and cleaned former-name wording in the historical rename entry.
+
+### Fixed
+- Bounded `LadderPolicy::from_bytes` tier vector pre-allocation by remaining wire bytes with an integration regression test.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added
@@ -124,10 +130,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   posterior first. The error variants and their conditions
   are unchanged, only the order for input that is invalid
   in both ways at once.
-- Renamed from `assize` to `chow` (David's ruling, 2026-11-28): the old
+- Renamed to `chow` (David's ruling, 2026-11-28): the old
   PyPI name was taken by an unrelated package. Full rename of the repo,
   crates (`chow`, `chow-py`), Python package and module (`chow._chow`),
-  and the public error type (`AssizeError` is now `ChowError`).
+  and the public error type (now `ChowError`).
   Scientific literature terms are unchanged. Binary snapshot magic
   bytes are unchanged, so `from_bytes` snapshots remain compatible.
 

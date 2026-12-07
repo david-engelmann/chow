@@ -1454,6 +1454,11 @@ impl LadderPolicy {
         if n_tiers > 10_000 {
             return Err(ChowError::InvalidSnapshot("excessive tier count"));
         }
+        if n_tiers.saturating_mul(32) > bytes.len().saturating_sub(pos) {
+            return Err(ChowError::InvalidSnapshot(
+                "tier count exceeds remaining bytes",
+            ));
+        }
         let mut tiers = Vec::with_capacity(n_tiers);
         for _ in 0..n_tiers {
             let id_len = usize::try_from(rd_u64(bytes, &mut pos)?)

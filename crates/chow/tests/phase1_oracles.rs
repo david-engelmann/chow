@@ -516,3 +516,16 @@ fn snapshot_roundtrip_preserves_policy() {
         assert_eq!(pol.cascade_thresholds(), back.cascade_thresholds());
     }
 }
+
+#[test]
+fn snapshot_rejects_inflated_tier_count_header() {
+    let mut bad = Vec::from(*b"AS02");
+    for _ in 0..6 {
+        bad.extend_from_slice(&0.5_f64.to_le_bytes());
+    }
+    bad.extend_from_slice(&10_000_u64.to_le_bytes());
+    assert!(matches!(
+        LadderPolicy::from_bytes(&bad),
+        Err(chow::ChowError::InvalidSnapshot(_))
+    ));
+}
