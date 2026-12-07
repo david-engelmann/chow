@@ -13,6 +13,8 @@ __all__ = [
     "VerificationTier",
 ]
 
+__version__: str
+
 _RegimeName = Literal["abstain", "verify", "spot_audit", "trust"]
 
 @final

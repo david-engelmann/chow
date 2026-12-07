@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Launch-readiness packaging & polish: `crates/chow/LICENSE` for clean `.crate` archives, Python package `__version__`, live CI badge in `README.md`, automated GitHub Release artifact upload in `release.yml`, `__repr__` across stateful Python classes.
 - Switched README hero banner to text-based `assets/banner.svg` and cleaned former-name wording in the historical rename entry.
 
 ### Fixed

@@ -432,3 +432,8 @@ def test_evaluate_frontier_in_environment_and_default_calibrator() -> None:
             seeds,
         )
 
+def test_version_and_repr() -> None:
+    import chow
+    assert chow.__version__ == "0.5.0"
+    pol = chow.LadderPolicy([chow.VerificationTier("t", 1.0, 0.1, 0.1)], 10.0, 50.0)
+    assert "LadderPolicy(" in repr(pol)

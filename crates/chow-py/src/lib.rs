@@ -603,6 +603,15 @@ impl PyLadderPolicy {
         let from_bytes = cls.getattr("from_bytes")?.unbind();
         Ok((from_bytes, (self.to_bytes(py),)))
     }
+
+    fn __repr__(&self) -> String {
+        format!(
+            "LadderPolicy(tiers={}, upside={}, loss={})",
+            self.inner.tiers().len(),
+            self.inner.upside(),
+            self.inner.loss(),
+        )
+    }
 }
 
 /// Online Beta-Binomial calibrator for inspection tier error rates.
