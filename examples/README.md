@@ -1,6 +1,6 @@
 # chow examples
 
-Each script runs as is with the virtual environment from the [README's Python install](../README.md#python-build-from-a-clone) active, for example `python examples/quickstart.py`. The README shows the output of the first five scripts, and this page shows the output of the newer one.
+Each script runs as is with the virtual environment from the [README's Python install](../README.md#install--docs) active, for example `python examples/quickstart.py`. The README shows the output of the first five scripts, and this page shows the output of the newer one.
 
 | Script | What it shows |
 | :--- | :--- |

@@ -1,6 +1,6 @@
 # How chow decides
 
-This page follows one action through the formulas in the README's [Mathematical Specification](../README.md#mathematical-specification), using the three-tier ladder from the [Quickstart](../README.md#quickstart). The Python block at the end prints every number in the tables below and checks the result against `LadderPolicy.decide`.
+This page follows one action through the formulas in the README's [Math Spec](./math.md), using the three-tier ladder from the [30-Second Quickstart](../README.md#30-second-quickstart). The Python block at the end prints every number in the tables below and checks the result against `LadderPolicy.decide`.
 
 ## The inputs
 

@@ -6,9 +6,9 @@ license.workspace = true
 authors.workspace = true
 repository.workspace = true
 documentation = "https://docs.rs/chow"
-description = "Costly state verification ladder and randomized spot-audit scheduler"
+description = "Adaptive verification routing for AI agents: pick the cheapest check that pays for itself"
 readme = "../../README.md"
-keywords = ["verification", "auditing", "economics", "bayesian", "decision-theory"]
+keywords = ["ai-agents", "verification", "auditing", "guardrails", "routing"]
 categories = ["algorithms", "mathematics", "science"]
 
 [dependencies]
