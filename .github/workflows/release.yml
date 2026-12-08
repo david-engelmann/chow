@@ -94,7 +94,72 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" artifacts/* \
-            --repo "${GITHUB_REPOSITORY}" \
-            --title "${GITHUB_REF_NAME}" \
-            --generate-notes
+          if gh release view "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" artifacts/* --clobber --repo "${GITHUB_REPOSITORY}"
+          else
+            gh release create "${GITHUB_REF_NAME}" artifacts/*               --repo "${GITHUB_REPOSITORY}"               --title "${GITHUB_REF_NAME}"               --generate-notes
+          fi
+
+  publish-crates:
+    name: Publish to crates.io
+    needs: [release]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Publish crate if CARGO_REGISTRY_TOKEN is configured
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          if [ -z "${CARGO_REGISTRY_TOKEN}" ]; then
+            echo "::notice::CARGO_REGISTRY_TOKEN secret not set; skipping automated crates.io publish."
+            exit 0
+          fi
+          ver="${GITHUB_REF_NAME#v}"
+          if curl -sf -A "release-workflow" "https://crates.io/api/v1/crates/chow/${ver}" >/dev/null; then
+            echo "chow ${ver} already published on crates.io; skipping."
+            exit 0
+          fi
+          cargo publish --locked -p chow
+
+  publish-pypi-oidc:
+    name: Publish to PyPI (Trusted Publishing)
+    needs: [release]
+    if: startsWith(github.ref, 'refs/tags/v') && vars.PYPI_TRUSTED_PUBLISHING == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: artifacts
+          skip-existing: true
+
+  publish-pypi-token:
+    name: Publish to PyPI (API Token)
+    needs: [release]
+    if: startsWith(github.ref, 'refs/tags/v') && vars.PYPI_TRUSTED_PUBLISHING != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Upload wheels and sdist if PYPI_API_TOKEN is configured
+        env:
+          PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          if [ -z "${PYPI_API_TOKEN}" ]; then
+            echo "::notice::Configure PyPI Trusted Publishing (set repo variable PYPI_TRUSTED_PUBLISHING=true) or set secret PYPI_API_TOKEN to enable automated PyPI uploads."
+            exit 0
+          fi
+          python -m pip install --quiet twine
+          twine upload --skip-existing -u __token__ -p "${PYPI_API_TOKEN}" artifacts/*
