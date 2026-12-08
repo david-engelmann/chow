@@ -9,6 +9,7 @@
 [![CI](https://github.com/david-engelmann/chow/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/chow/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/chow?style=flat-square&color=F59E0B)](https://crates.io/crates/chow)
 [![docs.rs](https://img.shields.io/docsrs/chow?style=flat-square)](https://docs.rs/chow)
+[![PyPI](https://img.shields.io/pypi/v/chow?style=flat-square&color=3776AB)](https://pypi.org/project/chow/)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B%20(abi3)-3776AB?style=flat-square&logo=python&logoColor=white)](./crates/chow-py/pyproject.toml)
 [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-10B981?style=flat-square&logo=rust)](./crates/chow/src/lib.rs)
 [![License: MIT](https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square)](./LICENSE)
@@ -107,7 +108,11 @@ chow = "0.5"
 
 **Python 3.9+** (`crates/chow-py`):
 
-Prebuilt wheels for Linux (`x86_64`, `aarch64`), macOS (`x86_64`, `aarch64`), and Windows (`x64`) are attached to [GitHub Releases](https://github.com/david-engelmann/chow/releases/latest). Or build from source:
+```sh
+pip install chow
+```
+
+Prebuilt wheels for Linux (`x86_64`, `aarch64`), macOS (`x86_64`, `aarch64`), and Windows (`x64`) are also attached to [GitHub Releases](https://github.com/david-engelmann/chow/releases/latest). Or build from source:
 
 ```sh
 python3 -m venv .venv
