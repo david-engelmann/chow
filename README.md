@@ -4,7 +4,7 @@
 
 # chow
 
-**Automatically route each AI agent action to the cheapest check that pays for itself, instead of paying for human review everywhere or flying blind on a single threshold.**
+**Decide when to trust, verify, or block agent actions**
 
 [![CI](https://github.com/david-engelmann/chow/actions/workflows/ci.yml/badge.svg)](https://github.com/david-engelmann/chow/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B%20(abi3)-3776AB?style=flat-square&logo=python&logoColor=white)](./crates/chow-py/pyproject.toml)
@@ -115,18 +115,18 @@ python3 -m venv .venv
 
 | Library | What it does |
 | :--- | :--- |
-| **`chow`** *(this repo)* | Route each agent action to the cheapest check that pays for itself |
-| [`wald`](https://github.com/david-engelmann/wald) | Stop eval runs early without inflating false alarms |
-| [`brierbook`](https://github.com/david-engelmann/brierbook) | Combine multiple AI judges while down-weighting correlated clones |
-| [`kantor`](https://github.com/david-engelmann/kantor) | Pack the highest-value context into a token budget while cutting duplicates and broken deps |
-| [`deror`](https://github.com/david-engelmann/deror) | Share scarce locks across agents without starvation or circular deadlocks |
-| [`pigou`](https://github.com/david-engelmann/pigou) | Prioritize high-value agent requests during traffic spikes to stop 429 retry storms |
-| [`weitzman`](https://github.com/david-engelmann/weitzman) | Order expensive model/tool calls and stop once you have a good-enough answer |
-| [`harsanyi`](https://github.com/david-engelmann/harsanyi) | Measure which workflow steps actually earn their cost and prune deadweight |
-| [`vickrey`](https://github.com/david-engelmann/vickrey) | Pick subagent contractors using second-score auctions and anti-shirking escrows |
-| [`kamenica`](https://github.com/david-engelmann/kamenica) | Compress noisy telemetry into compact signals and audit framing bias |
-| [`walras`](https://github.com/david-engelmann/walras) | Balance shared GPU, context, and reviewer budgets across competing agent teams |
-| [`scalepan`](https://github.com/david-engelmann/scalepan) | Pre-registered benchmark suite showing where each library beats simple baselines and where it does not |
+| **`chow`** *(this repo)* | Decide when to trust, verify, or block agent actions |
+| [`wald`](https://github.com/david-engelmann/wald) | Early stopping for evals without false-alarm inflation |
+| [`brierbook`](https://github.com/david-engelmann/brierbook) | Aggregate AI judge scores while discounting duplicate models |
+| [`kantor`](https://github.com/david-engelmann/kantor) | Pack the highest-value chunks into an LLM context budget |
+| [`deror`](https://github.com/david-engelmann/deror) | Fair lock and slot scheduling for multi-agent systems |
+| [`pigou`](https://github.com/david-engelmann/pigou) | Priority admission and backpressure for AI agent fleets |
+| [`weitzman`](https://github.com/david-engelmann/weitzman) | Pick which model or tool to try next |
+| [`harsanyi`](https://github.com/david-engelmann/harsanyi) | Find which steps in an agent pipeline actually matter |
+| [`vickrey`](https://github.com/david-engelmann/vickrey) | Pick the best agent bid and verify delivery |
+| [`kamenica`](https://github.com/david-engelmann/kamenica) | Compress agent telemetry and catch misleading summaries |
+| [`walras`](https://github.com/david-engelmann/walras) | Share GPU, token, and review budgets across agent teams |
+| [`scalepan`](https://github.com/david-engelmann/scalepan) | Honest benchmarks comparing agent-economics libraries against simple baselines |
 
 ## License
 

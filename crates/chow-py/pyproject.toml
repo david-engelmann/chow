@@ -5,7 +5,7 @@ build-backend = "maturin"
 [project]
 name = "chow"
 version = "0.5.0"
-description = "Adaptive verification routing for AI agents: pick the cheapest check that pays for itself"
+description = "Decide when to trust, verify, or block agent actions"
 readme = "../../README.md"
 requires-python = ">=3.9"
 license = { file = "../../LICENSE" }

@@ -5,7 +5,7 @@ edition.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
-description = "Python bindings for chow: adaptive verification routing for AI agents: pick the cheapest check that pays for itself"
+description = "Python bindings for chow: decide when to trust, verify, or block agent actions"
 publish = false
 
 [lib]
