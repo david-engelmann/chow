@@ -1,6 +1,6 @@
 <div align="center">
 
-![chow, adaptive verification and audit routing](./assets/banner.svg)
+![chow, adaptive verification and audit routing](https://raw.githubusercontent.com/david-engelmann/chow/main/assets/banner.svg)
 
 # chow
 
@@ -10,9 +10,9 @@
 [![crates.io](https://img.shields.io/crates/v/chow?style=flat-square&color=F59E0B)](https://crates.io/crates/chow)
 [![docs.rs](https://img.shields.io/docsrs/chow?style=flat-square)](https://docs.rs/chow)
 [![PyPI](https://img.shields.io/pypi/v/chow?style=flat-square&color=3776AB)](https://pypi.org/project/chow/)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B%20(abi3)-3776AB?style=flat-square&logo=python&logoColor=white)](./crates/chow-py/pyproject.toml)
-[![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-10B981?style=flat-square&logo=rust)](./crates/chow/src/lib.rs)
-[![License: MIT](https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square)](./LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B%20(abi3)-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/david-engelmann/chow/blob/main/crates/chow-py/pyproject.toml)
+[![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-10B981?style=flat-square&logo=rust)](https://github.com/david-engelmann/chow/blob/main/crates/chow/src/lib.rs)
+[![License: MIT](https://img.shields.io/badge/license-MIT-F59E0B?style=flat-square)](https://github.com/david-engelmann/chow/blob/main/LICENSE)
 
 [**The Problem**](#the-problem) · [**Did It Work?**](#did-it-actually-work) · [**Quickstart**](#30-second-quickstart) · [**Docs**](#install--docs)
 
@@ -30,7 +30,7 @@ If you run slow human review on every AI agent output, costs blow up. If you ski
 
 **Yes, by 4x on total cost (104.8k vs 419.5k), when upstream confidence scores are reasonably calibrated.**
 
-![chow cost savings and routing bands](./assets/money-shot.svg)
+![chow cost savings and routing bands](https://raw.githubusercontent.com/david-engelmann/chow/main/assets/money-shot.svg)
 
 | Strategy (10,000 actions, 11% tail risk) | Check Spend | Exploit Loss | Total Cost | Net Value |
 | :--- | :--- | :--- | :--- | :--- |
@@ -87,7 +87,7 @@ print(decision.regime, decision.tier_id, round(decision.expected_value, 2))
 <details>
 <summary>Terminal session recording</summary>
 
-![chow live terminal session](./assets/demo.svg)
+![chow live terminal session](https://raw.githubusercontent.com/david-engelmann/chow/main/assets/demo.svg)
 
 </details>
 
@@ -121,10 +121,10 @@ python3 -m venv .venv
 ```
 
 **Documentation:**
-- [How it works](./docs/how-it-works.md): Plain walkthrough of tier routing, spot audits, and capacity caps
-- [Math spec](./docs/math.md): Exact threshold equations, Bayes updates, and replay guarantees
-- [API reference](./docs/api.md): Every Rust & Python type, parameter, and error condition
-- [Quickstart code & benchmark JSON](./benchmarks/results/latest.json): Reproducible numbers backing the chart above
+- [How it works](https://github.com/david-engelmann/chow/blob/main/docs/how-it-works.md): Plain walkthrough of tier routing, spot audits, and capacity caps
+- [Math spec](https://github.com/david-engelmann/chow/blob/main/docs/math.md): Exact threshold equations, Bayes updates, and replay guarantees
+- [API reference](https://github.com/david-engelmann/chow/blob/main/docs/api.md): Every Rust & Python type, parameter, and error condition
+- [Quickstart code & benchmark JSON](https://github.com/david-engelmann/chow/blob/main/benchmarks/results/latest.json): Reproducible numbers backing the chart above
 
 ## The Agent Economics Suite
 
@@ -145,4 +145,4 @@ python3 -m venv .venv
 
 ## License
 
-MIT. Copyright (c) 2026 David Engelmann. See [LICENSE](./LICENSE).
+MIT. Copyright (c) 2026 David Engelmann. See [LICENSE](https://github.com/david-engelmann/chow/blob/main/LICENSE).

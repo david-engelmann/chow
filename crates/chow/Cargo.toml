@@ -6,6 +6,7 @@ license.workspace = true
 authors.workspace = true
 repository.workspace = true
 documentation = "https://docs.rs/chow"
+homepage = "https://github.com/david-engelmann/chow"
 description = "Decide when to trust, verify, or block agent actions using tiered verification thresholds and spot audits"
 readme = "../../README.md"
 keywords = ["ai-agents", "verification", "auditing", "guardrails", "routing"]
