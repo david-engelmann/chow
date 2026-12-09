@@ -57,12 +57,12 @@
   <text x="768" y="304" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">0.61 - 0.94</text>
   <text x="862" y="304" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Medium risk; use mid-cost reviewer</text>
   <rect x="594" y="330" width="12" height="24" rx="3" fill="#10B981"/>
-  <text x="616" y="346" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13" font-weight="700">Fast Check + 5% Spot</text>
+  <text x="616" y="346" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13" font-weight="700">Fast Det. Check</text>
   <text x="768" y="346" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">0.94 - 0.99</text>
-  <text x="862" y="346" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">High confidence; cheap linter</text>
+  <text x="862" y="346" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">High confidence; cheap linter check</text>
   <rect x="594" y="372" width="12" height="24" rx="3" fill="#F59E0B"/>
-  <text x="616" y="388" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13" font-weight="700">Auto-Trust</text>
+  <text x="616" y="388" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="13" font-weight="700">Trust + Spot Audit</text>
   <text x="768" y="388" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">0.99 - 1.00</text>
-  <text x="862" y="388" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Near certain; run directly</text>
+  <text x="862" y="388" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Near certain; randomized spot audits</text>
   <text x="594" y="432" fill="#F59E0B" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif" font-size="12">Caveat (scalepan Q16): recalibrating on only 600 noisy samples can widen bounds.</text>
 </svg>

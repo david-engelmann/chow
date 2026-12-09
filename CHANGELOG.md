@@ -5,14 +5,14 @@ All notable changes to `chow` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-### Changed
-- Launch-readiness packaging & polish: `crates/chow/LICENSE` for clean `.crate` archives, Python package `__version__`, live CI badge in `README.md`, automated GitHub Release artifact upload in `release.yml`, `__repr__` across stateful Python classes.
-- Switched README hero banner to text-based `assets/banner.svg` and cleaned former-name wording in the historical rename entry.
+## [0.5.3] - 2026-12-09
 
 ### Fixed
-- Bounded `LadderPolicy::from_bytes` tier vector pre-allocation by remaining wire bytes with an integration regression test.
+- Corrected the `0.94–0.99` (`det_check`) and `0.99–1.00` (`trust` + randomized spot audits) regime labels in `assets/money-shot.svg`.
+- Removed the redundant `package.homepage` key from `crates/chow/Cargo.toml` to eliminate the Cargo manifest warning.
+
+### Documentation
+- Cleaned up `docs/how-it-works.md` and `examples/README.md` cross-references and install guidance.
 
 ## [0.5.2] - 2026-12-09
 
@@ -23,9 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Switched relative `README.md` asset and documentation links to canonical GitHub URLs so images and links render on `crates.io` and PyPI.
+- Bounded `LadderPolicy::from_bytes` tier vector pre-allocation by remaining wire bytes with an integration regression test.
 
 ### Changed
-- Added `homepage` metadata to `crates/chow/Cargo.toml` and updated `Cargo.lock` (`serde` / `serde_core` `1.0.230` and `serde_json` (`1.0.157`)).
+- Added `homepage` metadata to `crates/chow/Cargo.toml` and updated `Cargo.lock` (`serde` / `serde_core` `1.0.230` and `serde_json` `1.0.157`).
+- Launch-readiness packaging & polish: `crates/chow/LICENSE` for clean `.crate` archives, Python package `__version__`, live CI badge in `README.md`, automated GitHub Release artifact upload in `release.yml`, `__repr__` across stateful Python classes, and text-based `assets/banner.svg`.
 
 ## [0.5.0] - 2026-12-02
 

@@ -1,6 +1,6 @@
 # chow examples
 
-Each script runs as is with the virtual environment from the [README's Python install](../README.md#install--docs) active, for example `python examples/quickstart.py`. The README shows the output of the first five scripts, and this page shows the output of the newer one.
+Each script runs after `pip install chow` (or in a local source build from [Install & Docs](../README.md#install--docs)), for example `python examples/quickstart.py`.
 
 | Script | What it shows |
 | :--- | :--- |
