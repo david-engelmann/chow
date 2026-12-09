@@ -44,6 +44,11 @@ If you run slow human review on every AI agent output, costs blow up. If you ski
 
 ## 30-Second Quickstart
 
+```sh
+pip install chow   # Python 3.9+ (prebuilt wheels)
+cargo add chow   # Rust
+```
+
 **Rust:**
 
 ```sh

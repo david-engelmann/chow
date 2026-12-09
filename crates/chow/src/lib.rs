@@ -8,6 +8,14 @@
 //! tiers ([`VerificationTier`]), paired with deterministic `SplitMix64` spot-audits (`SpotAudit`)
 //! in the trust regime.
 //!
+//! # Install
+//!
+//! ```sh
+//! cargo add chow
+//! ```
+//!
+//! Python bindings are available via `pip install chow` (`import chow`).
+//!
 //! # Quickstart
 //!
 //! ```rust

@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Bounded `LadderPolicy::from_bytes` tier vector pre-allocation by remaining wire bytes with an integration regression test.
 
+## [0.5.2] - 2026-12-09
+
+### Documentation
+- Added one-line `pip install chow` and `cargo add chow` install commands to the top of the `README.md` quickstart, `docs/README.md`, and `docs.rs` crate docs.
+
 ## [0.5.1] - 2026-12-08
 
 ### Fixed
