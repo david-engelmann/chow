@@ -28,19 +28,24 @@ If you run slow human review on every AI agent output, costs blow up. If you ski
 
 ## Did It Actually Work?
 
-**Yes, by 4x on total cost (104.8k vs 419.5k), when upstream confidence scores are reasonably calibrated.**
+**Verdict: Tie against unconditional single-tier `judge_panel` verification (`-277.5` mean utility across 5 seeds, range `-903.0` to `+477.6`, signs `-+-+-`; `judge_panel` alone beat the ladder in `10/18` cells). Role: reference / teaching implementation of Bayes-optimal verification routing.**
 
-![chow cost savings and routing bands](https://raw.githubusercontent.com/david-engelmann/chow/main/assets/money-shot.svg)
+![chow vs unconditional judge_panel baseline](https://raw.githubusercontent.com/david-engelmann/chow/main/assets/money-shot.svg)
 
-| Strategy (10,000 actions, 11% tail risk) | Check Spend | Exploit Loss | Total Cost | Net Value |
+In the pre-registered [`scalepan` v0.5 audit](https://github.com/david-engelmann/scalepan/blob/main/docs/results.md) (Q2/S1 stream across deceptive rates `0.06`, `0.12`, `0.20` and 6 seeds, `N = 600`):
+
+| Strategy (`scalepan` v0.5, 18 rate x seed cells) | Mean Net Utility | Cells Beating Ladder | Margin (`chow` - Baseline, 5 Seeds) | Verdict |
 | :--- | :--- | :--- | :--- | :--- |
-| **`chow` (adaptive ladder)** | **47,872** | **56,960** | **104,832** | **+294,528** |
-| Verify All (human every time) | 125,000 | 7,360 | 132,360 | +277,465 |
-| Static cutoff (`p >= 0.85`) | 0 | 419,520 | 419,520 | -150,810 |
+| **Unconditional `judge_panel` (every task)** *(strongest)* | **29,914.7** | **10 / 18** | **`-277.5`** (`-903.0` to `+477.6`, `-+-+-`) | **Tie** |
+| **`chow` (adaptive 3-tier ladder)** | 29,724.4 | baseline | reference | Tie |
+| Unconditional `human_audit` (`verify_all`) | 28,620.6 | 2 / 18 | `+1,103.9` (`chow` wins) | Worse |
+| Unconditional `lint` | 25,293.9 | 0 / 18 | `+4,430.5` (`chow` wins) | Worse |
+| Best Static Cutoff (`0.60` / `0.90`) | 9,311.7 (`r=0.12`) | 0 / 18 | `+20,920.7` at `r=0.12` | Worse |
 
-**When it helps vs. when it does not:**
-- **Wins clearly:** In both `chow`'s own 10,000-action test and [`scalepan`](https://github.com/david-engelmann/scalepan) (Q2/S1: 31,088 vs 13,170 best static cutoff across all tested rates and seeds), adaptive tier routing beats any single static threshold.
-- **Honest caveat (`scalepan` Q16):** Online recalibration on only 600 noisy tasks widened the 95% upper miss-rate bounds enough to lower the `Trust` threshold and hurt net utility when upstream model scores were poorly calibrated (`[0.80, 0.99]`). Calibration helps only with enough samples or well-calibrated confidence scores.
+**Assumptions & honest caveats:**
+- **Why an unconditional mid-tier `judge_panel` ties the ladder:** In `scalepan` Q2, deceptive failures have deliberately fooled scores (`[0.80, 0.99]`). `chow`'s ladder trusts those priors at face value and sends them to cheap `lint` (`fn = 0.22`) or `trust`, letting expensive (`280`) exploits slip through, whereas unconditionally running `judge_panel` (`cost = 2.8, fn = 0.07`) catches 93% of them.
+- **Calibration warning (`scalepan` Q16):** Online `TierCalibrator` Beta bounds on only `600` noisy tasks slightly lowered the top `Trust` cutoff and hurt utility under misspecification.
+- **When it helps:** Beats static confidence cutoffs and `human_audit`-every-time when upstream probabilities `p` are genuinely calibrated.
 
 ## 30-Second Quickstart
 
