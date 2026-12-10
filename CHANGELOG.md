@@ -5,10 +5,15 @@ All notable changes to `chow` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.4] - 2026-12-10
+
+### Changed
+- Updated `README.md` (`Did It Actually Work`) and `assets/money-shot.svg` with strong-baseline `scalepan` v0.5 margins, multi-seed spreads, and honest verdicts.
+
 ## [0.5.3] - 2026-12-09
 
 ### Fixed
-- Corrected the `0.94–0.99` (`det_check`) and `0.99–1.00` (`trust` + randomized spot audits) regime labels in `assets/money-shot.svg`.
+- Corrected the `0.94-0.99` (`det_check`) and `0.99-1.00` (`trust` + randomized spot audits) regime labels in `assets/money-shot.svg`.
 - Removed the redundant `package.homepage` key from `crates/chow/Cargo.toml` to eliminate the Cargo manifest warning.
 
 ### Documentation
@@ -101,17 +106,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (22 pytest cases with parametrization). This slice adds
   the 15 Rust and 2 Python functions above.
 
-- Phase 1 correctness hardening (brief §5, gates G1–G4):
+- Phase 1 correctness hardening (brief §5, gates G1-G4):
   `crates/chow/tests/phase1_oracles.rs` (10 tests) checks the
-  single-shot frontier against an independent grid argmax —
-  abstain, trust, and each tier's branch-best Bayes value — on
+  single-shot frontier against an independent grid argmax  - 
+  abstain, trust, and each tier's branch-best Bayes value - on
   10,000 random ladders; interval tiling and `decide` agreement
   including the spot-audit closed form; Bellman cascade
   dominance over the single-shot frontier, exact equality for
   a one-tier ladder, tier-append monotonicity, and the cascade
   recursion reproduced through suffix policies; capacity
   shadow prices (rates hold, surcharges non-negative and
-  minimal in the discrete-regime sense — any strictly smaller
+  minimal in the discrete-regime sense - any strictly smaller
   surcharge violates the cap, since routing rates jump
   discontinuously in the surcharge); Bayes posterior closed
   forms and commutativity; `evaluate_frontier` accounting
@@ -161,8 +166,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.2.0] - 2026-11-27
 
 ### Added
-- Exact Smallwood–Sondik dynamic Bellman multi-stage cascade solver (`decide_cascade`, `cascade_thresholds`, `update_posterior`) for sequential multi-tier escalation.
-- Mookherjee–Png (1989) endogenous Stackelberg deterrence audit probability (`stackelberg_audit_rate`).
+- Exact Smallwood-Sondik dynamic Bellman multi-stage cascade solver (`decide_cascade`, `cascade_thresholds`, `update_posterior`) for sequential multi-tier escalation.
+- Mookherjee-Png (1989) endogenous Stackelberg deterrence audit probability (`stackelberg_audit_rate`).
 - Vectorized `decide_batch` with Python GIL release (`py.allow_threads`), Neumaier compensated frontier summation, and deterministic binary snapshots (`to_bytes` / `from_bytes` + `pickle` support).
 - Precomputed CHT envelope dispatch reducing single-decision latency from $O(K)$ linear scan to zero-allocation $O(\log K)$ binary search.
 
