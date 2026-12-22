@@ -8,3 +8,4 @@ edition = "2021"
 license = "MIT"
 authors = ["David Engelmann"]
 repository = "https://github.com/david-engelmann/chow"
+homepage = "https://david-engelmann.github.io/scalepan/"

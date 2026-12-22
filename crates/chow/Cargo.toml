@@ -5,6 +5,7 @@ edition.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
+homepage.workspace = true
 documentation = "https://docs.rs/chow"
 description = "Decide when to trust, verify, or block agent actions using tiered verification thresholds and spot audits"
 readme = "../../README.md"

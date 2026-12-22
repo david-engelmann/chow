@@ -38,6 +38,7 @@ jobs:
           path: dist
 
   macos:
+    continue-on-error: true
     if: github.event_name != 'workflow_dispatch' || inputs.publish_release_tag == ''
     runs-on: macos-15
     strategy:
@@ -91,7 +92,7 @@ jobs:
   release:
     name: Create GitHub Release
     needs: [linux, macos, windows, sdist]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: always() && startsWith(github.ref, 'refs/tags/v') && needs.linux.result == 'success' && needs.windows.result == 'success' && needs.sdist.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
